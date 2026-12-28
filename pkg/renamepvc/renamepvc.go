@@ -14,6 +14,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/cli-runtime/pkg/genericclioptions"
+	"k8s.io/cli-runtime/pkg/genericiooptions"
 	"k8s.io/client-go/kubernetes"
 
 	// for auth in kubernetes cluster
@@ -28,7 +29,7 @@ var (
 )
 
 type renamePVCOptions struct {
-	streams     genericclioptions.IOStreams
+	streams     genericiooptions.IOStreams
 	configFlags *genericclioptions.ConfigFlags
 	k8sClient   kubernetes.Interface
 
@@ -40,7 +41,7 @@ type renamePVCOptions struct {
 }
 
 // NewCmdRenamePVC returns the cobra command for the pvc rename
-func NewCmdRenamePVC(streams genericclioptions.IOStreams) *cobra.Command {
+func NewCmdRenamePVC(streams genericiooptions.IOStreams) *cobra.Command {
 	o := renamePVCOptions{
 		streams:     streams,
 		configFlags: genericclioptions.NewConfigFlags(false),
